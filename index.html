@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Canizenah — Claire, éducatrice canine à Baden (56). Éducation, rééducation, garde et promenades collectives. Golfe du Morbihan. Appel gratuit.">
+<title>Canizenah — Éducation Canine à Baden, Morbihan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* =============================================
+   VARIABLES & RESET
+============================================= */
+:root {
+  --bleu:        #496982;
+  --bleu-fonce:  #2e4a5e;
+  --bleu-pale:   #e4edf4;
+  --vert:        #5a7a4a;
+  --vert-fonce:  #3d5533;
+  --vert-pale:   #eaf2e5;
+  --beige:       #c4a882;
+  --beige-pale:  #f5f0e8;
+  --beige-leger: #faf7f2;
+  --noir:        #1e1e1e;
+  --gris:        #5a5a5a;
+  --gris-doux:   #f0ece5;
+  --blanc:       #ffffff;
+  --ombre:       rgba(73,105,130,.12);
+  --radius:      10px;
+  --radius-lg:   20px;
+  --tr:          .35s cubic-bezier(.4,0,.2,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--beige-leger);
+  color: var(--noir);
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+
+/* =============================================
+   SCROLL REVEAL
+============================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+.d1 { transition-delay: .1s; }
+.d2 { transition-delay: .2s; }
+.d3 { transition-delay: .3s; }
+
+/* =============================================
+   NAVBAR
+============================================= */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000;
+  height: 68px; padding: 0 5vw;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(73,105,130,.97);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: box-shadow var(--tr);
+}
+#navbar.scrolled { box-shadow: 0 4px 24px rgba(46,74,94,.3); }
+
+.nav-logo img { height: 50px; width: auto; border-radius: 50%; }
+
+.nav-links {
+  display: flex; gap: 2rem; list-style: none;
+  font-size: .85rem; font-weight: 400; letter-spacing: .04em;
+}
+.nav-links a {
+  color: rgba(255,255,255,.8);
+  position: relative; padding-bottom: 2px;
+  transition: color var(--tr);
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0;
+  width: 0; height: 1.5px;
+  background: var(--beige);
+  transition: width var(--tr);
+}
+.nav-links a:hover { color: #fff; }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  background: var(--beige) !important;
+  color: var(--bleu-fonce) !important;
+  padding: .5rem 1.3rem !important;
+  border-radius: 50px; font-weight: 500 !important;
+  transition: all var(--tr) !important;
+}
+.nav-cta:hover { background: #b09068 !important; color: #fff !important; transform: translateY(-1px); }
+.nav-cta::after { display: none !important; }
+
+/* Burger */
+.burger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 6px;
+}
+.burger span {
+  display: block; width: 24px; height: 1.5px;
+  background: #fff; border-radius: 2px; transition: all .3s;
+}
+.burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.burger.open span:nth-child(2) { opacity: 0; }
+.burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+.mobile-menu {
+  display: none; flex-direction: column;
+  position: fixed; top: 68px; left: 0; right: 0;
+  background: rgba(46,74,94,.98);
+  backdrop-filter: blur(14px);
+  padding: 1.5rem 5vw 2rem;
+  border-bottom: 1px solid rgba(196,168,130,.2);
+  z-index: 999;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-size: 1rem; color: rgba(255,255,255,.85);
+  padding: .85rem 0;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  letter-spacing: .03em;
+}
+.mobile-menu a:last-child { border: none; }
+.mobile-menu .m-cta {
+  margin-top: 1rem;
+  background: var(--beige); color: var(--bleu-fonce);
+  padding: .95rem; border-radius: var(--radius);
+  text-align: center; font-weight: 500; border: none;
+}
+
+@media (max-width: 860px) {
+  .nav-links { display: none; }
+  .burger { display: flex; }
+}
+
+/* =============================================
+   HERO
+============================================= */
+#hero {
+  min-height: 100svh;
+  position: relative;
+  display: flex; align-items: flex-end;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('assets/balade2.jpg');
+  background-size: cover;
+  background-position: center 30%;
+  animation: zoomIn 14s ease-out forwards;
+}
+@keyframes zoomIn {
+  from { transform: scale(1.07); }
+  to   { transform: scale(1.0); }
+}
+
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(46,74,94,.45) 0%,
+    rgba(46,74,94,.25) 35%,
+    rgba(30,30,30,.75) 75%,
+    rgba(30,30,30,.9) 100%
+  );
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  padding: 0 5vw 8vh;
+  max-width: 680px;
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: .7rem;
+  font-size: .72rem; font-weight: 500;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--beige);
+  margin-bottom: 1.2rem;
+  animation: fadeUp .7s ease both;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block; width: 24px; height: 1px;
+  background: var(--beige);
+}
+
+.hero-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.12;
+  animation: fadeUp .85s ease .08s both;
+}
+.hero-content h1 em {
+  font-style: italic; font-weight: 400;
+  color: var(--beige);
+}
+
+.hero-content p {
+  font-family: 'Lora', serif;
+  font-size: clamp(.9rem, 1.5vw, 1.05rem);
+  color: rgba(255,255,255,.75);
+  line-height: 1.8; max-width: 480px;
+  margin: 1.4rem 0 2rem;
+  animation: fadeUp 1s ease .16s both;
+}
+
+.hero-actions {
+  display: flex; flex-wrap: wrap; gap: 1rem;
+  animation: fadeUp 1s ease .24s both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Badges flottants hero */
+.hero-badges {
+  position: absolute; top: 90px; right: 5vw;
+  display: flex; flex-direction: column; gap: .6rem;
+  z-index: 2;
+  animation: fadeUp .8s ease .3s both;
+}
+.hero-badge-pill {
+  background: rgba(255,255,255,.12);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,.2);
+  color: #fff;
+  font-size: .75rem; font-weight: 500;
+  padding: .4rem .9rem;
+  border-radius: 50px;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .hero-badges { display: none; }
+  .hero-actions { flex-direction: column; }
+}
+
+/* =============================================
+   BOUTONS
+============================================= */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: var(--vert);
+  color: #fff;
+  padding: .9rem 2rem; border-radius: 50px;
+  font-weight: 500; font-size: .9rem;
+  transition: all var(--tr);
+  box-shadow: 0 4px 20px rgba(90,122,74,.35);
+}
+.btn-primary:hover { background: var(--vert-fonce); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(90,122,74,.4); }
+
+.btn-call {
+  display: inline-flex; align-items: center; gap: .5rem;
+  border: 1.5px solid rgba(255,255,255,.4);
+  color: #fff;
+  padding: .9rem 1.8rem; border-radius: 50px;
+  font-weight: 500; font-size: .9rem;
+  background: rgba(255,255,255,.08);
+  backdrop-filter: blur(4px);
+  transition: all var(--tr);
+}
+.btn-call:hover { background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.7); transform: translateY(-2px); }
+
+/* =============================================
+   SECTIONS COMMUNES
+============================================= */
+section { padding: 5rem 5vw; }
+
+.s-label {
+  display: inline-flex; align-items: center; gap: .6rem;
+  font-size: .7rem; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--vert);
+  margin-bottom: .8rem;
+}
+.s-label::before { content: '🐾'; font-size: .65rem; }
+
+.s-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 700; color: var(--bleu-fonce);
+  line-height: 1.18; margin-bottom: 1rem;
+}
+.s-title em { font-style: italic; font-weight: 400; color: var(--vert); }
+
+.s-sub {
+  font-family: 'Lora', serif;
+  font-size: .95rem; color: var(--gris);
+  line-height: 1.8; max-width: 560px;
+}
+
+/* =============================================
+   PRESTATIONS
+============================================= */
+#prestations { background: var(--blanc); }
+
+.prest-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem; margin-top: 3rem;
+}
+
+.prest-card {
+  background: var(--beige-leger);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(196,168,130,.2);
+  transition: all var(--tr);
+}
+.prest-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px var(--ombre); }
+
+.prest-img {
+  height: 200px; overflow: hidden;
+  position: relative;
+}
+.prest-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+.prest-card:hover .prest-img img { transform: scale(1.06); }
+.prest-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 50%, rgba(46,74,94,.5) 100%);
+}
+
+.prest-body { padding: 1.6rem; }
+.prest-icon {
+  width: 40px; height: 40px;
+  background: var(--bleu-pale);
+  border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; margin-bottom: 1rem;
+}
+.prest-body h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; font-weight: 700;
+  color: var(--bleu-fonce); margin-bottom: .5rem;
+}
+.prest-body p { font-size: .85rem; color: var(--gris); line-height: 1.7; }
+
+.prest-tag {
+  display: inline-block;
+  margin-top: .9rem;
+  font-size: .7rem; font-weight: 600;
+  letter-spacing: .06em; text-transform: uppercase;
+  color: var(--vert); background: var(--vert-pale);
+  padding: .25rem .7rem; border-radius: 50px;
+}
+
+@media (max-width: 768px) {
+  .prest-grid { grid-template-columns: 1fr; }
+}
+
+/* =============================================
+   À PROPOS
+============================================= */
+#apropos { background: var(--beige-pale); }
+
+.apropos-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: center;
+  margin-top: 1rem;
+}
+
+.apropos-img img {
+  width: 100%; aspect-ratio: 4/5;
+  object-fit: cover; object-position: center top;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 56px rgba(73,105,130,.2);
+}
+
+.apropos-text p {
+  font-family: 'Lora', serif;
+  font-size: .95rem; color: var(--gris);
+  line-height: 1.85; margin-bottom: 1.1rem;
+}
+.apropos-text p strong { color: var(--bleu-fonce); font-weight: 600; }
+
+.certifs {
+  display: flex; flex-wrap: wrap; gap: .5rem;
+  margin-top: 1.6rem;
+}
+.certif {
+  font-size: .75rem; font-weight: 500;
+  background: var(--bleu-pale);
+  color: var(--bleu-fonce);
+  border: 1px solid rgba(73,105,130,.2);
+  padding: .3rem .8rem; border-radius: 50px;
+}
+
+@media (max-width: 768px) {
+  .apropos-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+/* =============================================
+   GALERIE
+============================================= */
+#galerie { background: var(--gris-doux); }
+
+.galerie-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  grid-template-rows: 260px 260px;
+  gap: 1rem; margin-top: 2.5rem;
+}
+.g-item {
+  overflow: hidden; border-radius: var(--radius);
+  cursor: zoom-in; position: relative;
+}
+.g-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+.g-item:hover img { transform: scale(1.07); }
+.g-item::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(46,74,94,.35);
+  opacity: 0; transition: opacity var(--tr);
+}
+.g-item:hover::after { opacity: 1; }
+.g-caption {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 1.2rem .9rem .7rem;
+  background: linear-gradient(to top, rgba(46,74,94,.8) 0%, transparent 100%);
+  font-size: .72rem; font-weight: 600;
+  letter-spacing: .07em; text-transform: uppercase;
+  color: rgba(255,255,255,.9);
+  transform: translateY(100%);
+  transition: transform var(--tr);
+  pointer-events: none; z-index: 2;
+}
+.g-item:hover .g-caption { transform: none; }
+
+.g-item:nth-child(1) { grid-column: 1; grid-row: 1 / 3; }
+.g-item:nth-child(2) { grid-column: 2; grid-row: 1; }
+.g-item:nth-child(3) { grid-column: 3; grid-row: 1; }
+.g-item:nth-child(4) { grid-column: 2 / 4; grid-row: 2; }
+
+/* Lightbox */
+.lightbox {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.92);
+  z-index: 9000;
+  display: none; align-items: center; justify-content: center; padding: 1rem;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 90vw; max-height: 88vh; border-radius: var(--radius); object-fit: contain; }
+.lb-close {
+  position: absolute; top: 1.2rem; right: 1.2rem;
+  width: 44px; height: 44px;
+  background: rgba(255,255,255,.12); border: none; border-radius: 50%;
+  color: #fff; font-size: 1.2rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background var(--tr);
+}
+.lb-close:hover { background: rgba(255,255,255,.25); }
+
+@media (max-width: 640px) {
+  .galerie-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+  .g-item { aspect-ratio: 1; }
+  .g-item:nth-child(1) { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 16/9; }
+  .g-item:nth-child(n) { grid-column: auto; grid-row: auto; }
+}
+
+/* =============================================
+   AVIS
+============================================= */
+#avis { background: var(--bleu-fonce); }
+#avis .s-label { color: var(--beige); }
+#avis .s-label::before { color: var(--beige); }
+#avis .s-title { color: var(--blanc); }
+
+.avis-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.3rem; margin-top: 2.5rem;
+}
+.avis-card {
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: var(--radius-lg);
+  padding: 1.6rem;
+  transition: background var(--tr);
+}
+.avis-card:hover { background: rgba(255,255,255,.11); }
+.avis-stars { color: var(--beige); font-size: .9rem; margin-bottom: .8rem; }
+.avis-text {
+  font-family: 'Lora', serif;
+  font-style: italic; font-size: .92rem;
+  color: rgba(255,255,255,.75);
+  line-height: 1.75; margin-bottom: 1.1rem;
+}
+.avis-author { display: flex; align-items: center; gap: .7rem; }
+.avis-avatar {
+  width: 34px; height: 34px; flex-shrink: 0;
+  background: var(--bleu);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .85rem;
+}
+.avis-name { font-size: .84rem; font-weight: 500; color: rgba(255,255,255,.9); }
+.avis-date { font-size: .72rem; color: rgba(255,255,255,.45); margin-top: .1rem; }
+
+.avis-cta {
+  text-align: center; margin-top: 2rem;
+}
+.avis-cta a {
+  font-size: .85rem; color: var(--beige);
+  border-bottom: 1px solid rgba(196,168,130,.35);
+  padding-bottom: 2px;
+  transition: color var(--tr);
+}
+.avis-cta a:hover { color: #fff; }
+
+@media (max-width: 768px) {
+  .avis-grid { grid-template-columns: 1fr; }
+}
+
+/* =============================================
+   CONTACT / FORMULAIRE
+============================================= */
+#contact { background: var(--beige-leger); }
+
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1.2fr;
+  gap: 4rem; align-items: start; margin-top: 2.5rem;
+}
+
+.contact-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; font-weight: 700;
+  color: var(--bleu-fonce); margin-bottom: 1.2rem;
+}
+.contact-row {
+  display: flex; align-items: flex-start; gap: .7rem;
+  font-size: .88rem; color: var(--gris);
+  margin-bottom: .9rem; line-height: 1.5;
+}
+.contact-row span:first-child { font-size: 1.1rem; flex-shrink: 0; }
+
+.contact-appel {
+  margin-top: 1.8rem;
+  background: var(--vert);
+  color: #fff;
+  display: inline-flex; align-items: center; gap: .6rem;
+  padding: 1rem 2rem; border-radius: 50px;
+  font-weight: 500; font-size: .95rem;
+  transition: all var(--tr);
+  box-shadow: 0 4px 18px rgba(90,122,74,.3);
+}
+.contact-appel:hover { background: var(--vert-fonce); transform: translateY(-2px); }
+
+.contact-note {
+  margin-top: 1rem;
+  font-size: .8rem; color: var(--vert-fonce);
+  background: var(--vert-pale);
+  padding: .8rem 1rem; border-radius: var(--radius);
+  border-left: 3px solid var(--vert);
+}
+
+/* Formulaire */
+.form-card {
+  background: var(--blanc);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  border: 1px solid rgba(196,168,130,.2);
+  box-shadow: 0 8px 32px var(--ombre);
+}
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.f-full { grid-column: 1 / -1; }
+.f-group { display: flex; flex-direction: column; gap: .4rem; }
+.f-group label {
+  font-size: .7rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--bleu);
+}
+.f-group input, .f-group select, .f-group textarea {
+  background: var(--beige-leger);
+  border: 1px solid rgba(196,168,130,.3);
+  border-radius: var(--radius);
+  color: var(--noir);
+  padding: .8rem 1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .9rem; outline: none;
+  transition: border-color var(--tr), background var(--tr);
+  -webkit-appearance: none;
+}
+.f-group input::placeholder, .f-group textarea::placeholder { color: #bbb; }
+.f-group input:focus, .f-group select:focus, .f-group textarea:focus {
+  border-color: var(--vert); background: var(--blanc);
+}
+.f-group select option { background: var(--blanc); }
+.f-group textarea { min-height: 100px; resize: vertical; }
+
+.form-submit { margin-top: 1.3rem; }
+.btn-submit {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: var(--bleu);
+  color: #fff; border: none; cursor: pointer;
+  padding: .95rem 2.2rem; border-radius: 50px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .95rem; font-weight: 500;
+  transition: all var(--tr);
+  box-shadow: 0 4px 18px rgba(73,105,130,.3);
+}
+.btn-submit:hover { background: var(--bleu-fonce); transform: translateY(-2px); }
+.f-note { font-size: .75rem; color: #aaa; margin-top: .7rem; }
+
+@media (max-width: 768px) {
+  .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .form-grid { grid-template-columns: 1fr; }
+  .f-full { grid-column: 1; }
+}
+
+/* =============================================
+   FOOTER
+============================================= */
+footer {
+  background: var(--bleu-fonce);
+  padding: 3rem 5vw 2rem;
+  color: rgba(255,255,255,.55);
+}
+.footer-grid {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 3rem; margin-bottom: 2.5rem;
+}
+.footer-logo {
+  width: 64px; height: 64px;
+  border-radius: 50%; overflow: hidden; margin-bottom: 1rem;
+}
+.footer-logo img { width: 100%; height: 100%; object-fit: cover; }
+.footer-brand p { font-size: .84rem; line-height: 1.75; color: rgba(255,255,255,.5); }
+.footer-col h4 {
+  font-size: .7rem; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: rgba(255,255,255,.8); margin-bottom: 1rem;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+.footer-col ul a { font-size: .84rem; transition: color var(--tr); }
+.footer-col ul a:hover { color: var(--beige); }
+.footer-contact-row {
+  display: flex; align-items: flex-start; gap: .5rem;
+  font-size: .84rem; margin-bottom: .6rem;
+}
+.footer-contact-row span:first-child { flex-shrink: 0; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding-top: 1.4rem;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: .75rem; flex-wrap: wrap; gap: .4rem;
+}
+.footer-bottom a:hover { color: var(--beige); }
+
+@media (max-width: 768px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+}
+
+/* FAB appel */
+.fab {
+  position: fixed; bottom: 2rem; right: 1.5rem;
+  z-index: 500;
+  width: 54px; height: 54px;
+  background: var(--vert);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(90,122,74,.5);
+  transition: all var(--tr);
+  animation: fabPulse 2.8s ease infinite;
+}
+.fab:hover { transform: scale(1.1); background: var(--vert-fonce); }
+.fab svg { width: 22px; height: 22px; }
+@keyframes fabPulse {
+  0%, 100% { box-shadow: 0 6px 20px rgba(90,122,74,.5); }
+  50%       { box-shadow: 0 6px 32px rgba(90,122,74,.75); }
+}
+
+/* Mobile global */
+@media (max-width: 768px) {
+  section { padding: 2.5rem 5vw; }
+  #avis, #contact { padding: 2.5rem 5vw; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <img src="assets/logo.jpg" alt="Canizenah">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#prestations">Prestations</a></li>
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#avis">Avis</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<nav class="mobile-menu" id="mobileMenu">
+  <a href="#prestations" onclick="closeMob()">Prestations</a>
+  <a href="#apropos" onclick="closeMob()">À propos</a>
+  <a href="#galerie" onclick="closeMob()">Galerie</a>
+  <a href="#avis" onclick="closeMob()">Avis clients</a>
+  <a href="#contact" class="m-cta" onclick="closeMob()">🐾 Me contacter</a>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-badges">
+    <div class="hero-badge-pill">🐾 Baden · Morbihan</div>
+    <div class="hero-badge-pill">📞 1er appel gratuit</div>
+    <div class="hero-badge-pill">⭐ 5/5 sur Google</div>
+  </div>
+
+  <div class="hero-content">
+    <span class="hero-eyebrow">Éducatrice canine · Golfe du Morbihan</span>
+    <h1>Éduquer, comprendre,<br><em>vivre ensemble</em><br>en harmonie.</h1>
+    <p>Claire vous accompagne avec bienveillance et fermeté pour construire une relation équilibrée avec votre chien — en individuel, en collectif ou à domicile.</p>
+    <div class="hero-actions">
+      <a href="#contact-form" class="btn-primary">🐾 Prendre contact</a>
+      <a href="tel:0626954282" class="btn-call">📞 06 26 95 42 82</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRESTATIONS ===== -->
+<section id="prestations">
+  <p class="s-label reveal">Ce que je propose</p>
+  <h2 class="s-title reveal">Mes <em>prestations</em></h2>
+  <p class="s-sub reveal">De l'éducation du chiot à la rééducation comportementale, en passant par la garde et les promenades collectives — j'accompagne votre chien à chaque étape de sa vie.</p>
+
+  <div class="prest-grid">
+    <div class="prest-card reveal">
+      <div class="prest-img">
+        <img src="assets/chienCours.jpg" alt="Éducation canine individuelle">
+        <div class="prest-img-overlay"></div>
+      </div>
+      <div class="prest-body">
+        <div class="prest-icon">🎓</div>
+        <h3>Éducation canine</h3>
+        <p>Ordres de base, rappel, marche en laisse, socialisation — j'adapte chaque séance au profil et au rythme de votre chien. Chiot comme adulte, toutes races.</p>
+        <span class="prest-tag">Individuel · Collectif · Domicile</span>
+      </div>
+    </div>
+    <div class="prest-card reveal d1">
+      <div class="prest-img">
+        <img src="assets/balade2.jpg" alt="Promenade collective chiens Golfe du Morbihan">
+        <div class="prest-img-overlay"></div>
+      </div>
+      <div class="prest-body">
+        <div class="prest-icon">🌿</div>
+        <h3>Promenades collectives</h3>
+        <p>Des balades en pleine nature breton pour que votre chien se socialise, se dépense et s'épanouisse avec ses congénères dans un cadre sécurisé.</p>
+        <span class="prest-tag">En groupe · Nature · Golfe 56</span>
+      </div>
+    </div>
+    <div class="prest-card reveal d2">
+      <div class="prest-img">
+        <img src="assets/chienCheval.jpg" alt="Garde de chiens à Baden">
+        <div class="prest-img-overlay"></div>
+      </div>
+      <div class="prest-body">
+        <div class="prest-icon">🏡</div>
+        <h3>Garde à domicile</h3>
+        <p>Je prends soin de votre chien avec professionnalisme, fermeté et affection pendant vos absences. Votre compagnon est entre de bonnes mains.</p>
+        <span class="prest-tag">Pension · Sur réservation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== À PROPOS ===== -->
+<section id="apropos">
+  <div class="apropos-grid">
+    <div class="apropos-img reveal">
+      <img src="assets/chien3.jpg" alt="Claire, éducatrice canine Canizenah à Baden">
+    </div>
+    <div class="apropos-text">
+      <p class="s-label reveal">Qui suis-je ?</p>
+      <h2 class="s-title reveal">Claire,<br>éducatrice canine<br><em>passionnée</em> à Baden.</h2>
+      <p class="reveal">Je m'appelle Claire et j'ai fondé <strong>Canizenah</strong> à Baden, au cœur du Golfe du Morbihan. Passionnée par les chiens depuis toujours, j'ai fait de cette passion mon métier en me formant aux techniques d'éducation positive et bienveillante.</p>
+      <p class="reveal">Mon approche repose sur <strong>trois piliers : la fermeté, la bienveillance et la cohérence</strong>. Je crois que chaque chien est unique et mérite un accompagnement adapté à son histoire et à sa personnalité.</p>
+      <p class="reveal">Qu'il s'agisse d'un chiot qui découvre le monde, d'un chien adulte à rééduquer, ou d'un maître qui souhaite renforcer son lien avec son compagnon, je suis là pour vous guider pas à pas.</p>
+      <div class="certifs reveal">
+        <span class="certif">🎓 Éducatrice canine certifiée</span>
+        <span class="certif">📍 Baden · Morbihan</span>
+        <span class="certif">⭐ 5/5 Google</span>
+        <span class="certif">🐕 Toutes races · Tous âges</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALERIE ===== -->
+<section id="galerie">
+  <p class="s-label reveal">Sur le terrain</p>
+  <h2 class="s-title reveal">En images</h2>
+  <div class="galerie-grid">
+    <div class="g-item reveal" onclick="openLb('assets/chien2.jpg')">
+      <img src="assets/chien2.jpg" alt="Jack Russell et Basenji bien dressés">
+      <div class="g-caption">Toutes races · Assis</div>
+    </div>
+    <div class="g-item reveal d1" onclick="openLb('assets/chienBlanc.jpg')">
+      <img src="assets/chienBlanc.jpg" alt="Chiot adorable en apprentissage">
+      <div class="g-caption">Chiot · Premiers pas</div>
+    </div>
+    <div class="g-item reveal d2" onclick="openLb('assets/chiensAssis.jpg')">
+      <img src="assets/chiensAssis.jpg" alt="Chiens assis en forêt">
+      <div class="g-caption">Forêt · Éducation</div>
+    </div>
+    <div class="g-item reveal d1" onclick="openLb('assets/balade.jpg')">
+      <img src="assets/balade.jpg" alt="Balade collective côtière">
+      <div class="g-caption">Balade côtière</div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLb(event)">
+  <button class="lb-close" onclick="closeLb()">✕</button>
+  <img id="lbImg" src="" alt="">
+</div>
+
+<!-- ===== AVIS ===== -->
+<section id="avis">
+  <p class="s-label reveal">Ce qu'ils disent</p>
+  <h2 class="s-title reveal">Avis <em>clients</em></h2>
+  <div class="avis-grid">
+    <div class="avis-card reveal">
+      <div class="avis-stars">★★★★★</div>
+      <p class="avis-text">« Professionnalisme, fermeté, gentillesse — voici comment nous avons résumé le séjour de notre Taiko chez Claire. À tel point qu'hier il s'ennuyait un peu de ses copines poilues ! Merci beaucoup. »</p>
+      <div class="avis-author">
+        <div class="avis-avatar">🐾</div>
+        <div>
+          <div class="avis-name">Jacqueline Ameline</div>
+          <div class="avis-date">Août 2024 · Google</div>
+        </div>
+      </div>
+    </div>
+    <div class="avis-card reveal d1">
+      <div class="avis-stars">★★★★★</div>
+      <p class="avis-text">« Un besoin urgent de faire garder ma petite Maya, encore un grand merci à Claire d'avoir pris soin de ma petite bouly. Vous pouvez y aller en toute confiance. Merci pour les conseils ! »</p>
+      <div class="avis-author">
+        <div class="avis-avatar">🐾</div>
+        <div>
+          <div class="avis-name">Benoit Bonnet</div>
+          <div class="avis-date">Juillet 2024 · Google · Local Guide</div>
+        </div>
+      </div>
+    </div>
+    <div class="avis-card reveal d2">
+      <div class="avis-stars">★★★★★</div>
+      <p class="avis-text">« Claire est à l'écoute des maîtres et des chiens, elle nous dispense plein de techniques pour améliorer notre communication. Les promenades collectives en pleine nature sont hyper appréciées ! »</p>
+      <div class="avis-author">
+        <div class="avis-avatar">🐾</div>
+        <div>
+          <div class="avis-name">Rachel Dubernet</div>
+          <div class="avis-date">Il y a 3 ans · Google</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="avis-cta reveal">
+    <a href="https://www.google.com/maps/search/Canizenah+Baden" target="_blank" rel="noopener">
+      Voir tous les avis sur Google ↗
+    </a>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <p class="s-label reveal">Parlons-en</p>
+  <h2 class="s-title reveal">Me <em>contacter</em></h2>
+  <p class="s-sub reveal">Premier appel gratuit · Je réponds sous 24h à toutes les demandes.</p>
+
+  <div class="contact-grid">
+    <div class="reveal">
+      <div class="contact-info">
+        <h3>Claire — Canizenah</h3>
+        <div class="contact-row"><span>📍</span><span>Pomper — 56870 Baden, Morbihan</span></div>
+        <div class="contact-row"><span>📞</span><a href="tel:0626954282">06 26 95 42 82</a></div>
+        <div class="contact-row"><span>🕐</span><span>Disponible 7j/7 — sur rendez-vous</span></div>
+        <div class="contact-row"><span>🌊</span><span>Golfe du Morbihan & alentours (30 km)</span></div>
+      </div>
+      <a href="tel:0626954282" class="contact-appel">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.5 12.5a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.41 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Appeler Claire
+      </a>
+      <div class="contact-note">🎁 Le premier appel est gratuit — on fait le point ensemble sur vos besoins avant toute chose.</div>
+    </div>
+
+    <div class="form-card reveal d1" id="contact-form">
+      <form id="contactForm" onsubmit="handleForm(event)">
+        <div class="form-grid">
+          <div class="f-group">
+            <label>Prénom *</label>
+            <input type="text" placeholder="Votre prénom" required>
+          </div>
+          <div class="f-group">
+            <label>Nom *</label>
+            <input type="text" placeholder="Votre nom" required>
+          </div>
+          <div class="f-group">
+            <label>Téléphone *</label>
+            <input type="tel" placeholder="06 xx xx xx xx" required>
+          </div>
+          <div class="f-group">
+            <label>Email</label>
+            <input type="email" placeholder="votre@email.fr">
+          </div>
+          <div class="f-group">
+            <label>Race du chien</label>
+            <input type="text" placeholder="Ex : Berger australien">
+          </div>
+          <div class="f-group">
+            <label>Prestation souhaitée</label>
+            <select>
+              <option value="">Choisir...</option>
+              <option>Éducation individuelle</option>
+              <option>Rééducation comportementale</option>
+              <option>Cours collectif</option>
+              <option>Promenade collective</option>
+              <option>Garde à domicile</option>
+              <option>Bilan comportemental</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <div class="f-group f-full">
+            <label>Votre message</label>
+            <textarea placeholder="Décrivez votre situation, l'âge de votre chien, le problème rencontré…"></textarea>
+          </div>
+        </div>
+        <div class="form-submit">
+          <button type="submit" class="btn-submit">🐾 Envoyer ma demande</button>
+          <p class="f-note">Réponse sous 24h · Premier appel gratuit</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo"><img src="assets/logo.jpg" alt="Canizenah"></div>
+      <p>Éducatrice canine certifiée à Baden (56). Éducation, rééducation, promenades collectives et garde à domicile — sur le Golfe du Morbihan.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Prestations</h4>
+      <ul>
+        <li><a href="#prestations">Éducation canine</a></li>
+        <li><a href="#prestations">Promenades collectives</a></li>
+        <li><a href="#prestations">Garde à domicile</a></li>
+        <li><a href="#prestations">Rééducation</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <div class="footer-contact-row"><span>📞</span><a href="tel:0626954282">06 26 95 42 82</a></div>
+      <div class="footer-contact-row"><span>📍</span><span>Pomper, 56870 Baden</span></div>
+      <div class="footer-contact-row"><span>🌐</span><a href="https://www.rdvcanin.fr/educateur-canin/canizenah" target="_blank" rel="noopener">Profil RDVcanin.fr</a></div>
+      <div class="footer-contact-row"><span>🕐</span><span>7j/7 · Sur rendez-vous</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Canizenah — Éducation Canine · Baden, Morbihan (56)</span>
+    <span>Fait avec 🐾 en Bretagne</span>
+  </div>
+</footer>
+
+<!-- FAB appel -->
+<a href="tel:0626954282" class="fab" aria-label="Appeler Canizenah">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.5 12.5a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.41 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+</a>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+/* Navbar */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', scrollY > 50));
+
+/* Burger */
+const burger = document.getElementById('burger');
+const mMenu = document.getElementById('mobileMenu');
+burger.addEventListener('click', () => { burger.classList.toggle('open'); mMenu.classList.toggle('open'); });
+function closeMob() { burger.classList.remove('open'); mMenu.classList.remove('open'); }
+
+/* Scroll reveal */
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+/* Lightbox */
+function openLb(src) {
+  document.getElementById('lbImg').src = src;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLb(e) {
+  if (!e || e.target !== document.getElementById('lbImg')) {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+/* Form */
+function handleForm(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.btn-submit');
+  btn.textContent = '✅ Message envoyé !';
+  btn.disabled = true;
+  btn.style.background = '#3d5533';
+  setTimeout(() => {
+    btn.innerHTML = '🐾 Envoyer ma demande';
+    btn.disabled = false;
+    btn.style.background = '';
+    e.target.reset();
+  }, 4000);
+}
+</script>
+</body>
+</html>
